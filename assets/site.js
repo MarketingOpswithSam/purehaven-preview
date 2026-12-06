@@ -8,7 +8,7 @@
 
   /* 1. Names, trademarks and hyphenated words never split across lines */
   const KEEP = ['Priya Kaul', 'Havening Techniques®', 'Havening Technique', 'Internal Family Systems', 'Mirroring Hands',
-    'Macedon Ranges', 'Dja Dja Wurrung', 'Wurundjeri Woi Wurrung', 'Kulin Nation', 'Medicare rebates', 'October 10th', '0432 531 651'];
+    'Macedon Ranges', 'Dja Dja Wurrung', 'Wurundjeri Woi Wurrung', 'Kulin Nation', 'Medicare rebates', '0432 531 651'];
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const keepSrc = '(' + KEEP.map(esc).join('|') + '|[A-Za-z’\']+(?:-[A-Za-z]+)+[.,:;)]?)';
   const keepRe = new RegExp(keepSrc, 'g'); const keepTest = new RegExp(keepSrc);
@@ -157,7 +157,7 @@
     const startEl = document.querySelector('[data-thread-start]');
     const startY = startEl ? startEl.getBoundingClientRect().top + scrollY : 0;
     // light stretches of the page, between the dark bands
-    const blocks = [...document.querySelectorAll('main > section, .site-footer')].map(el => {
+    const blocks = [...document.querySelectorAll('main section, .site-footer')].map(el => {
       const r = el.getBoundingClientRect();
       return { top: r.top + scrollY, bottom: r.bottom + scrollY, dark: el.matches('.dark, .site-footer') };
     });
