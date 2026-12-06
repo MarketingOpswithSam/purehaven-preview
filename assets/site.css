@@ -413,3 +413,6 @@ body.menu-open .drawer a { opacity: 1; transform: none; transition-delay: calc(.
 .sr-skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--forest); color: #fff; padding: 10px 16px; border-radius: 10px; }
 .sr-skip:focus { top: 12px; }
 .form-card { scroll-margin-top: 110px; }
+.date-band--home { margin-top: clamp(40px, 6vw, 72px); }
+.date-band--home h2 { max-width: 30ch; }
+@media (max-width: 560px) { .date-band--home h2 { font-size: clamp(1.5rem, 6.6vw, 1.85rem); } }
