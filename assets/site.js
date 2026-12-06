@@ -155,7 +155,8 @@
     const margin = (W - wrap) / 2;
     const x0 = margin * .5, amp = Math.min(margin * .3, 46), seg = 360, GAP = 56;
     const startEl = document.querySelector('[data-thread-start]');
-    const startY = startEl ? startEl.getBoundingClientRect().top + scrollY : 0;
+    const heroEl = document.querySelector('.hero');
+    const startY = startEl ? startEl.getBoundingClientRect().top + scrollY : heroEl ? heroEl.getBoundingClientRect().bottom + scrollY : 0;
     // light stretches of the page, between the dark bands
     const blocks = [...document.querySelectorAll('main section, .site-footer')].map(el => {
       const r = el.getBoundingClientRect();
