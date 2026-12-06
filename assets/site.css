@@ -416,3 +416,4 @@ body.menu-open .drawer a { opacity: 1; transform: none; transition-delay: calc(.
 .date-band--home { margin-top: clamp(40px, 6vw, 72px); }
 .date-band--home h2 { max-width: 30ch; }
 @media (max-width: 560px) { .date-band--home h2 { font-size: clamp(1.5rem, 6.6vw, 1.85rem); } }
+.site-footer .bottom a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
