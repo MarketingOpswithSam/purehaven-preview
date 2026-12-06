@@ -157,7 +157,12 @@
   const buildThread = () => {
     runs = []; threadHeart = null;
     if (!thread || getComputedStyle(thread).display === 'none') return;
-    const H = document.documentElement.scrollHeight, W = innerWidth;
+    // collapse first so the line never counts itself, then size it to end at the footer
+    thread.style.height = '0px';
+    const base = thread.getBoundingClientRect().top + scrollY; // the admin bar pushes the page down
+    const foot = document.querySelector('.site-footer');
+    const end = foot ? foot.getBoundingClientRect().bottom + scrollY : document.body.getBoundingClientRect().bottom + scrollY;
+    const H = Math.max(1, Math.ceil(end - base)), W = innerWidth;
     const wrap = Math.min(W - 2 * 56, 1160);
     const margin = (W - wrap) / 2;
     const x0 = margin * .5, amp = Math.min(margin * .3, 46), seg = 360, GAP = 56;
@@ -202,7 +207,7 @@
     });
     thread.setAttribute('viewBox', `0 0 ${W} ${H}`);
     thread.style.height = H + 'px';
-    thread.innerHTML = svg;
+    thread.innerHTML = `<g transform="translate(0 ${-base})">${svg}</g>`;
     [...thread.querySelectorAll('.line')].forEach((el, k) => {
       const len = el.getTotalLength(); runs[k].el = el; runs[k].len = len;
       el.style.strokeDasharray = len; el.style.strokeDashoffset = len;
