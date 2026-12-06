@@ -269,6 +269,7 @@
   }
   addEventListener('scroll', req, { passive: true });
   addEventListener('resize', () => { buildThread(); req(); });
+  addEventListener('ph:fitted', () => { buildThread(); req(); });
   addEventListener('load', () => { buildThread(); req(); });
   if (document.fonts) document.fonts.ready.then(() => { buildThread(); req(); });
   buildThread(); frame();
