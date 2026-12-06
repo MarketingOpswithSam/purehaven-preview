@@ -103,12 +103,19 @@
   const vid = document.querySelector('.hero__media video');
   if (vid) {
     const small = matchMedia('(max-width: 700px)').matches;
-    if (!RM) {
-      vid.src = small ? vid.dataset.srcMobile : vid.dataset.src;
-      vid.muted = true; vid.playsInline = true;
-      const go = () => vid.play().then(() => vid.classList.add('is-playing')).catch(() => {});
-      vid.addEventListener('canplay', go, { once: true });
-      vid.load();
+    const c = navigator.connection;
+    const lean = c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ''));
+    if (!RM && !lean && (vid.dataset.src || vid.dataset.srcMobile)) {
+      // the still image shows at once; the video only starts loading after the rest of the page is in
+      const start = () => {
+        vid.src = (small && vid.dataset.srcMobile) || vid.dataset.src;
+        vid.muted = true; vid.playsInline = true;
+        const go = () => vid.play().then(() => vid.classList.add('is-playing')).catch(() => {});
+        vid.addEventListener('canplay', go, { once: true });
+        vid.load();
+      };
+      const later = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 400));
+      if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
     }
   }
 
@@ -274,4 +281,26 @@
   addEventListener('load', () => { buildThread(); req(); });
   if (document.fonts) document.fonts.ready.then(() => { buildThread(); req(); });
   buildThread(); frame();
+
+  /* 10. Buttons lean towards the pointer and spring back */
+  if (!RM && !touch) {
+    document.querySelectorAll('.btn').forEach(b => {
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 12}px ${((e.clientY - r.top) / r.height - .5) * 10}px`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+    });
+  }
+
+  /* 11. Next page is fetched the moment a link is pointed at, so it opens instantly */
+  if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('speculationrules')) {
+    const done = new Set();
+    const warm = a => {
+      if (!a || a.origin !== location.origin || a.hash && a.pathname === location.pathname || done.has(a.href) || /wp-admin|wp-login/.test(a.pathname)) return;
+      done.add(a.href); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.href; document.head.append(l);
+    };
+    document.addEventListener('pointerover', e => warm(e.target.closest && e.target.closest('a[href]')), { passive: true });
+    document.addEventListener('touchstart', e => warm(e.target.closest && e.target.closest('a[href]')), { passive: true });
+  }
 })();

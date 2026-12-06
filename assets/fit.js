@@ -79,4 +79,9 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready);
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fitAll, 120); });
   window.phFit = ready;
+  // Elementor editor: fit again whenever a section is changed in the panel
+  if (window.jQuery) jQuery(window).on('elementor/frontend/init', () => {
+    const ef = window.elementorFrontend; let t3;
+    if (ef && ef.hooks) ef.hooks.addAction('frontend/element_ready/global', () => { clearTimeout(t3); t3 = setTimeout(ready, 80); });
+  });
 })();
